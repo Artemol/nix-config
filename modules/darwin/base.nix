@@ -22,6 +22,11 @@
   # Enable zsh as the default shell
   programs.zsh.enable = true;
 
+  # Fonts installed to /Library/Fonts/Nix Fonts
+  fonts.packages = with pkgs; [
+    hackgen-nf-font
+  ];
+
   # nix-darwinによるMacOSの設定
   system = {
     defaults = {

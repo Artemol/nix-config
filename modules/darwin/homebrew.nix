@@ -17,20 +17,11 @@
 
     # brews and casks to be installed
     brews = [
-      "colima"
-      "docker"
-      "docker-buildx"
-      "docker-compose"
-      "typst"
       "gdb"
-      "herdr"
     ];
 
     casks = [
-      "arc"
       "visual-studio-code"
-      "1password"
-      "1password-cli"
       "bitwarden"
       "raycast"
       "chatgpt"
@@ -38,7 +29,6 @@
       "dotnet-sdk"
       "linear"
       "google-japanese-ime"
-      "font-hackgen-nerd"
       "mactex"
       "scroll-reverser"
       "unity-hub"

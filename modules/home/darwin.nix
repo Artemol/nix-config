@@ -2,7 +2,7 @@
 # Darwin (macOS) home configuration for Nix Home Manager.
 #
 
-{ config, hostName, lib, ... }:
+{ config, hostName, lib, pkgs, ... }:
 
 {
   # Home Manager configuration for Darwin (macOS) systems.
@@ -17,6 +17,15 @@
     "/opt/homebrew/sbin"
     "/Applications/Obsidian.app/Contents/MacOS"
     "/Applications/WezTerm.app/Contents/MacOS"
+  ];
+
+  # macOS-only CLI tools (moved from Homebrew).
+  # `docker` bundles the buildx and compose CLI plugins.
+  home.packages = with pkgs; [
+    colima
+    docker
+    typst
+    herdr
   ];
 
   home.sessionVariables = {
