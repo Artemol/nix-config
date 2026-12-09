@@ -52,7 +52,6 @@
       "microsoft-office"
       "microsoft-teams"
       "codex-app"
-      "google-drive"
       "cyberduck"
       "zed"
       "dockdoor"
@@ -62,6 +61,8 @@
       "zoom"
       "zen"
       "adobe-acrobat-reader"
+      "super-productivity"
+      "openwhispr"
     ];
   };
 }
