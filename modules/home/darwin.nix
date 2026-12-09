@@ -26,15 +26,18 @@
     HOMEBREW_REPOSITORY = "/opt/homebrew";
   };
 
-  # Use the Bitwarden agent locally, but keep the agent forwarded by sshd
-  # (ForwardAgent=yes) when logged in to this machine over SSH.
-  home.sessionVariablesExtra = ''
-    if [ -z "''${SSH_CONNECTION-}" ]; then
-      export SSH_AUTH_SOCK="${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"
-    fi
-  '';
-
   programs.zsh = {
+    # Use the Bitwarden agent locally, but keep the agent forwarded by sshd
+    # (ForwardAgent=yes) when logged in to this machine over SSH.
+    # This lives in .zshenv rather than home.sessionVariablesExtra because
+    # hm-session-vars.sh is skipped when __HM_SESS_VARS_SOURCED is inherited,
+    # and some apps (e.g. Herdr) pass that along with launchd's SSH_AUTH_SOCK.
+    envExtra = ''
+      if [ -z "''${SSH_CONNECTION-}" ]; then
+        export SSH_AUTH_SOCK="${config.home.homeDirectory}/.bitwarden-ssh-agent.sock"
+      fi
+    '';
+
     # fpath is a shell variable, so set it in .zshrc before compinit (order 570).
     initContent = lib.mkOrder 550 ''
       fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
