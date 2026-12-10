@@ -26,6 +26,7 @@
     docker
     typst
     herdr
+    arp-scan
   ];
 
   home.sessionVariables = {

@@ -53,6 +53,7 @@
       "adobe-acrobat-reader"
       "super-productivity"
       "openwhispr"
+      "nextcloud"
     ];
   };
 }
